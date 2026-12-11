@@ -166,6 +166,16 @@ h1 .dot{color:var(--accent)}
 .art.fallback.loaded .live-og{opacity:1}
 .art.fallback.loaded svg{opacity:0}
 .yrs{position:absolute;top:10px;left:10px;z-index:1;font-family:var(--mono);font-size:11.5px;font-weight:500;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--bar) 82%,transparent);color:var(--bar-text);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+/* teaser: play button on the card image, opens the video in a dialog */
+.play{all:unset;position:absolute;left:10px;bottom:10px;z-index:1;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 9px;border-radius:999px;cursor:pointer;font-size:12.5px;font-weight:600;color:#fff;background:rgba(20,14,10,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 2px 10px rgba(0,0,0,.25);transition:background-color .2s}
+.art .play svg{width:14px;height:14px;opacity:1;color:inherit;transition:none}
+.play:hover{background:var(--accent)}
+.play:focus-visible{outline:2px solid var(--mark);outline-offset:2px}
+.player{width:min(1100px,94vw);padding:0;border:0;border-radius:16px;background:var(--surface);color:var(--text);box-shadow:0 30px 90px rgba(0,0,0,.45)}
+.player::backdrop{background:rgba(10,8,6,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.player .pl-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 18px}
+.player .pl-head b{font-size:15px;font-weight:600}
+.player video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
 .art.blank{display:grid;place-items:center;background:linear-gradient(140deg,var(--accent-soft),transparent 70%),var(--surface2)}
 .art.blank svg{width:clamp(44px,8vh,72px);height:auto;color:var(--accent);opacity:.75}
 .cbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
@@ -266,6 +276,12 @@ h1 .dot{color:var(--accent)}
 {{GROUPS}}
 
 </main>
+<dialog class="player" id="player" aria-labelledby="pl-title">
+  <div class="pl-head"><b id="pl-title">Teaser</b>
+    <button class="iconbtn" id="pl-x" type="button" aria-label="Close video" title="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <video controls playsinline preload="none"></video>
+</dialog>
 
 <div class="glass" id="glass" role="tooltip"><div class="msg" id="roles-msg"><b>Mine</b>: I built and run it. <b>Co-owned</b>: I share ownership of the project with others. <b>Contributed</b>: the project belongs to another team or organisation (here, Kiwrious at the Augmented Human Lab), and I worked on it. Some projects are private repositories, so only live sites are linked.</div></div>
 
@@ -415,6 +431,15 @@ function scSlug(card){var a=card&&card.querySelector("a.open");try{return a?new 
 document.addEventListener("click",function(e){var a=e.target.closest("a.open, a.cta");if(!a)return;
   if(a.classList.contains("cta"))scTrack("select_content",{content_type:"cta",content_id:"collaborate",method:"link"});
   else scTrack("select_content",{content_type:"project",content_id:scSlug(a.closest(".card")),method:"link"})});
+/* teaser player: a card's play button opens its video in the dialog; closing stops and unloads it */
+(function(){var dlg=document.getElementById("player");if(!dlg||!dlg.showModal)return;var v=dlg.querySelector("video");
+  document.addEventListener("click",function(e){var b=e.target.closest(".play");if(!b)return;e.preventDefault();
+    document.getElementById("pl-title").textContent=b.dataset.title+" in "+b.textContent.trim().replace(" s"," seconds");
+    v.poster=b.dataset.poster;v.src=b.dataset.video;dlg.showModal();v.play().catch(function(){});
+    scTrack("video_start",{video_title:b.dataset.title,video_url:b.dataset.video,content_id:scSlug(b.closest(".card"))})});
+  document.getElementById("pl-x").addEventListener("click",function(){dlg.close()});
+  dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+  dlg.addEventListener("close",function(){v.pause();v.removeAttribute("src");v.load()})})();
 </script>
 <script async src="https://sankhacooray.com/js/sankha-analytics.js"></script>
 </body>

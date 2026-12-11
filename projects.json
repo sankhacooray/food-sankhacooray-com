@@ -21,7 +21,12 @@
           "org": "sankhacooray",
           "og": "https://mixlab.sankhacooray.com/",
           "url": "https://mixlab.sankhacooray.com/",
-          "years": "2026"
+          "years": "2026",
+          "teaser": {
+            "src": "https://mixlab.sankhacooray.com/teaser.mp4",
+            "poster": "https://mixlab.sankhacooray.com/teaser-poster.jpg",
+            "secs": 50
+          }
         },
         {
           "name": "CoffeeLab",
@@ -33,7 +38,12 @@
           "org": "sankhacooray",
           "og": "https://coffeelab.sankhacooray.com/",
           "url": "https://coffeelab.sankhacooray.com/",
-          "years": "2026"
+          "years": "2026",
+          "teaser": {
+            "src": "https://coffeelab.sankhacooray.com/teaser.mp4",
+            "poster": "https://coffeelab.sankhacooray.com/teaser-poster.jpg",
+            "secs": 54
+          }
         }
       ]
     },
@@ -65,7 +75,12 @@
           "org": "Sankha Cooray",
           "years": "2026",
           "url": "https://umami.sankhacooray.com/",
-          "og": "https://umami.sankhacooray.com/"
+          "og": "https://umami.sankhacooray.com/",
+          "teaser": {
+            "src": "https://umami.sankhacooray.com/teaser.mp4",
+            "poster": "https://umami.sankhacooray.com/teaser-poster.jpg",
+            "secs": 49
+          }
         }
       ]
     },
@@ -85,7 +100,12 @@
           "org": "bsc2fast",
           "og": "https://rasa.sankhacooray.com/",
           "url": "https://rasa.sankhacooray.com/",
-          "years": "2026"
+          "years": "2026",
+          "teaser": {
+            "src": "https://rasa.sankhacooray.com/teaser.mp4",
+            "poster": "https://rasa.sankhacooray.com/teaser-poster.jpg",
+            "secs": 49
+          }
         },
         {
           "name": "Durio",
@@ -97,7 +117,12 @@
           "org": "bsc2fast",
           "og": "https://durio.sankhacooray.com/",
           "url": "https://durio.sankhacooray.com/",
-          "years": "2026"
+          "years": "2026",
+          "teaser": {
+            "src": "https://durio.sankhacooray.com/teaser.mp4",
+            "poster": "https://durio.sankhacooray.com/teaser-poster.jpg",
+            "secs": 47
+          }
         }
       ]
     },
@@ -194,5 +219,6 @@
     "Trophe",
     "Umami",
     "Soundbites"
-  ]
+  ],
+  "teaserNote": "A card with a teaser gets a play button on its image; the video streams from the project's own site (Cloudflare ones answer byte ranges in their Worker)."
 }

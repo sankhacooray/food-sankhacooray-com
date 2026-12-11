@@ -7,6 +7,7 @@ Two hosts, one repo (see README.md):
 ## Projects
 - "Local food guides" group: Rasa (rasa.sankhacooray.com, local dishes + where to eat them) and Durio. Both repos are private in `bsc2fast`.
 - A card with an `og` URL needs its host in `ALLOWED_HOSTS` in `src/worker.js`, or the live share image falls back.
+- A card with `teaser` ({src, poster, secs}) gets a play button on its image that opens the video in `#player`. The video streams from the project's own site, so that host must answer byte ranges (GitHub Pages does; the Cloudflare projects slice `/teaser.mp4` in their Worker).
 
 ## Lighthouse
 <!-- lighthouse-optimized: 2026-10-31 -->

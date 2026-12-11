@@ -57,6 +57,14 @@ def card(p):
         art = f'<div class="art blank" aria-hidden="true">{KIND[kind(p)]}</div>'
     if p.get("years"):
         art = art.replace('">', f'"><span class="yrs" title="Active years, from the project\'s commit history">{e(p["years"])}</span>', 1)
+    if p.get("teaser"):
+        t = p["teaser"]
+        # the image box is decorative (aria-hidden); with a button inside, hide only its icon and image instead
+        art = art.replace(' aria-hidden="true">', '>', 1).replace('<svg', '<svg aria-hidden="true"', 1)
+        art = art[:-len("</div>")] + (f'<button class="play" type="button" data-video="{e(t["src"])}" data-poster="{e(t["poster"])}" '
+               f'data-title="{e(p["name"])}" aria-label="Play the {e(p["name"])} teaser, {t["secs"]} seconds">'
+               '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>'
+               f'{t["secs"]} s</button></div>')
     parts = ""
     if p.get("parts"):
         items = "".join(f'<li>{e(x["name"])}<span>{e(x["kind"])} · <code>{e(x["repo"])}</code></span></li>' for x in p["parts"])
