@@ -270,6 +270,10 @@ h1 .dot{color:var(--accent)}
 <div class="glass" id="glass" role="tooltip"><div class="msg" id="roles-msg"><b>Mine</b>: I built and run it. <b>Co-owned</b>: I share ownership of the project with others. <b>Contributed</b>: the project belongs to another team or organisation (here, Kiwrious at the Augmented Human Lab), and I worked on it. Some projects are private repositories, so only live sites are linked.</div></div>
 
 <script>
+// Analytics: custom events (plan in the SEO Studio Analytics tab). No-op unless the shared tag set up gtag.
+function scTrack(name, params) { try { if (typeof window.gtag === "function") window.gtag("event", name, params || {}); } catch (e) {} }
+/* project slug from a card's live link (mixlab.sankhacooray.com → mixlab) */
+function scSlug(card){var a=card&&card.querySelector("a.open");try{return a?new URL(a.href).hostname.split(".")[0]:""}catch(e){return ""}}
 /* screen-fit + ↑/↓ paging (ui-ux-style rules 1, 2) */
 (function(){
   var scroller=document.body,topbar=document.querySelector(".topbar"),root=document.getElementById("home");
@@ -313,7 +317,9 @@ h1 .dot{color:var(--accent)}
   scroller.addEventListener("scroll",function(){if(!spyRaf)spyRaf=requestAnimationFrame(spy)},{passive:true});
   window.addEventListener("load",spy);
 /* in-page nav scrolls the body scroller */
-  document.addEventListener("click",function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var el=document.querySelector(a.getAttribute("href"));if(!el)return;e.preventDefault();scroller.scrollTo({top:el.getBoundingClientRect().top+scroller.scrollTop-barH(),behavior:"smooth"})});
+  document.addEventListener("click",function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var el=document.querySelector(a.getAttribute("href"));if(!el)return;e.preventDefault();
+    if(a.closest(".nav"))scTrack("select_content",{content_type:"section",content_id:el.id,method:"tab"});
+    scroller.scrollTo({top:el.getBoundingClientRect().top+scroller.scrollTop-barH(),behavior:"smooth"})});
 })();
 /* ambient particles: faint food & drink glyphs drifting on a slow random walk */
 (function(){
@@ -385,7 +391,7 @@ h1 .dot{color:var(--accent)}
   if(document.readyState==="complete")idle();else window.addEventListener("load",idle);
 })();
 /* parts chips: tap toggles on touch; Esc or a tap elsewhere closes */
-(function(){document.addEventListener("click",function(e){var p=e.target.closest(".parts");[].forEach.call(document.querySelectorAll(".parts.on"),function(x){if(x!==p)x.classList.remove("on")});if(p)p.classList.toggle("on")});
+(function(){document.addEventListener("click",function(e){var p=e.target.closest(".parts");[].forEach.call(document.querySelectorAll(".parts.on"),function(x){if(x!==p)x.classList.remove("on")});if(p&&p.classList.toggle("on"))scTrack("select_content",{content_type:"parts",content_id:scSlug(p.closest(".card")),method:"chip"})});
   document.addEventListener("keydown",function(e){if(e.key==="Escape")[].forEach.call(document.querySelectorAll(".parts.on"),function(x){x.classList.remove("on")})})})();
 /* ⓘ: full-screen frosted note while hovering; tap toggles on touch (rule 18) */
 (function(){
@@ -395,7 +401,7 @@ h1 .dot{color:var(--accent)}
   function on(){clearTimeout(timer);g.classList.add("on")}function off(){clearTimeout(timer);g.classList.remove("on")}
   function later(){clearTimeout(timer);timer=setTimeout(on,DELAY)}
   b.addEventListener("mouseenter",later);b.addEventListener("mouseleave",off);b.addEventListener("focus",later);b.addEventListener("blur",off);
-  b.addEventListener("click",function(e){e.stopPropagation();g.classList.toggle("on")});
+  b.addEventListener("click",function(e){e.stopPropagation();if(g.classList.toggle("on"))scTrack("select_content",{content_type:"panel",content_id:"roles",method:"button"})});
   document.addEventListener("click",function(e){if(e.target!==b)off()});
   document.addEventListener("keydown",function(e){if(e.key==="Escape")off()});
 })();
@@ -404,7 +410,11 @@ h1 .dot{color:var(--accent)}
   var b=document.getElementById("theme-toggle");if(!b)return;
   function label(){var l="Switch to "+(eff()==="dark"?"light":"dark")+" theme";b.setAttribute("aria-label",l);b.title=l}
   label();if(mq.addEventListener)mq.addEventListener("change",label);
-  b.addEventListener("click",function(){var n=eff()==="dark"?"light":"dark";try{localStorage.setItem(K,n)}catch(e){}r.setAttribute("data-theme",n);label()})})();
+  b.addEventListener("click",function(){var n=eff()==="dark"?"light":"dark";try{localStorage.setItem(K,n)}catch(e){}r.setAttribute("data-theme",n);label();scTrack("select_content",{content_type:"theme",content_id:n,method:"button"})})})();
+/* which project a visitor opens, and the Collaborate CTA */
+document.addEventListener("click",function(e){var a=e.target.closest("a.open, a.cta");if(!a)return;
+  if(a.classList.contains("cta"))scTrack("select_content",{content_type:"cta",content_id:"collaborate",method:"link"});
+  else scTrack("select_content",{content_type:"project",content_id:scSlug(a.closest(".card")),method:"link"})});
 </script>
 <script async src="https://sankhacooray.com/js/sankha-analytics.js"></script>
 </body>
