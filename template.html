@@ -209,7 +209,8 @@ h1 .dot{color:var(--accent)}
 /* rules 5, 18: footer, one line, pinned to the bottom of the last screen */
 .last{justify-content:flex-start}
 .last > .wrap:first-child{margin-top:auto}
-.footer{margin-top:auto;padding-top:clamp(18px,4vh,40px)}
+#scn-apps{margin-top:auto;padding-top:clamp(18px,4vh,40px);min-height:36px;color:var(--dim)}
+.footer{padding-top:clamp(12px,2.4vh,22px)}
 .footer .wrap{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px;font-size:13.5px;color:var(--muted)}
 .footer a{text-decoration:none;color:var(--dim)}
 .footer a:hover{color:var(--accent)}
@@ -276,6 +277,7 @@ h1 .dot{color:var(--accent)}
 {{GROUPS}}
 
 </main>
+<script defer src="https://cdn.sankhacooray.com/js/sankha-apps.js?v=20261211"></script>
 <dialog class="player" id="player" aria-labelledby="pl-title">
   <div class="pl-head"><b id="pl-title">Teaser</b>
     <button class="iconbtn" id="pl-x" type="button" aria-label="Close video" title="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
