@@ -77,7 +77,7 @@
       "projects": [
         {
           "name": "Rasa",
-          "desc": "Every local dish of Singapore and Sri Lanka, with real photos, variants and the famous places to eat it.",
+          "desc": "Local dishes of 14 Asian countries, from Japan to Türkiye, with real photos, variants and the famous places to eat them.",
           "plat": [
             "web"
           ],
