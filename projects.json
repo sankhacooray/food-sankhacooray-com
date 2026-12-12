@@ -8,12 +8,12 @@
     {
       "id": "drinks",
       "title": "Drinks & flavour",
-      "lede": "Cocktails and coffee treated as measured systems: ratios, dilution, compounds and balance made explicit.",
-      "context": "MixLab · CoffeeLab",
+      "lede": "Smoothies, juices and coffee treated as measured systems: ratios, compounds and balance made explicit.",
+      "context": "MixLab · Coffee Lab",
       "projects": [
         {
           "name": "MixLab",
-          "desc": "Explore drink ingredient combinations and see their nutrition, active compounds and safety flags.",
+          "desc": "Build a smoothie, juice, shake or yogurt bowl and see its nutrition, active compounds and what studies found.",
           "plat": [
             "web"
           ],
@@ -29,8 +29,8 @@
           }
         },
         {
-          "name": "CoffeeLab",
-          "desc": "A small visual lab for building coffee drinks: dose, ratio, grind and time.",
+          "name": "Coffee Lab",
+          "desc": "Pick one of 29 coffee drinks or build your own and see the layers, ratio, calories, caffeine and taste.",
           "plat": [
             "web"
           ],

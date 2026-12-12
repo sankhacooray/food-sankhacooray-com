@@ -144,17 +144,53 @@ for g in data["groups"]:
 
 allp = [p for g in data["groups"] for p in g["projects"]]
 live = sum(1 for p in allp if p.get("url"))
-stats = (f'<span class="stat"><b>{len(allp)}</b> projects</span>'
-         f'<span class="stat"><b>{len(data["groups"])}</b> research areas</span>'
-         f'<span class="stat"><b>{live}</b> live links</span>')
 
-desc = ("Food projects by Sankha Cooray: MixLab drinks and CoffeeLab, a cooking-science simulator, "
-        "SafeBite allergen scanner, Trophe diet tracking and Soundbites.")
+desc = ("Nine food projects by Sankha Cooray: Coffee Lab, MixLab, Rasa and Durio local food guides, "
+        "Umami, cook, SafeBite allergen scanner, Trophe and Soundbites.")
 assert 120 <= len(desc) <= 160, len(desc)
+og_desc = ("Coffee Lab, MixLab, Rasa, Durio, Umami, cook, SafeBite, Trophe and Soundbites: nine food, "
+           "drink and taste projects in one place.")
+og_alt = ("food.sankhacooray.com: food, drink and taste projects by Sankha Cooray, "
+          "with previews of the sites.")
+
+# Structured data, built from projects.json so it cannot drift from the cards (SEO profile, technical).
+SITE = "https://food.sankhacooray.com/"
+PERSON = "https://sankhacooray.com/#person"
+jsonld = [
+    {
+        "@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "#website",
+        "name": "Sankha Cooray Food",
+        "alternateName": ["food · Sankha Cooray", "food.sankhacooray.com"],
+        "url": SITE, "inLanguage": "en", "publisher": {"@id": PERSON},
+    },
+    {
+        "@context": "https://schema.org", "@type": "CollectionPage", "@id": SITE + "#page",
+        "url": SITE, "name": "Food projects by Sankha Cooray",
+        "isPartOf": {"@id": SITE + "#website"},
+        "about": ["Food", "Coffee", "Cooking", "Food safety", "Nutrition"],
+        "author": {
+            "@type": "Person", "@id": PERSON, "name": "Sankha Cooray", "url": "https://sankhacooray.com/",
+            "sameAs": ["https://sg.linkedin.com/in/sankhacooray", "https://github.com/sankhacooray"],
+        },
+        "mainEntity": {
+            "@type": "ItemList",
+            "numberOfItems": len(allp),
+            "itemListElement": [
+                {"@type": "ListItem", "position": i, "item": {
+                    "@type": "WebApplication", "name": p["name"], "url": p["url"],
+                    "description": p["desc"], "author": {"@id": PERSON}}}
+                for i, p in enumerate([q for q in allp if q.get("url")], 1)
+            ],
+        },
+    },
+]
+JSONLD = "\n".join(
+    '<script type="application/ld+json">' + json.dumps(b, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+    for b in jsonld)
 
 out = (tpl.replace("{{GROUPS}}", "\n".join(groups)).replace("{{NAV}}", "".join(nav))
-       .replace("{{STATS}}", stats).replace("{{COLLAGE}}", collage())
-       .replace("{{DESC}}", e(desc)))
+       .replace("{{COLLAGE}}", collage()).replace("{{JSONLD}}", JSONLD)
+       .replace("{{DESC}}", e(desc)).replace("{{OGDESC}}", e(og_desc)).replace("{{OGALT}}", e(og_alt)))
 os.makedirs(os.path.join(HERE, "public"), exist_ok=True)
 open(os.path.join(HERE, "public", "index.html"), "w").write(out)
 print("built public/index.html:", len(allp), "projects,", live, "live")

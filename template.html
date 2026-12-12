@@ -3,29 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>food — Sankha Cooray · food, drink & taste</title>
+<title>Food projects by Sankha Cooray: coffee, cooking, local food</title>
 <meta name="description" content="{{DESC}}">
 <link rel="canonical" href="https://food.sankhacooray.com/">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="food · Sankha Cooray">
-<meta property="og:title" content="food — Sankha Cooray · food, drink & taste">
-<meta property="og:description" content="{{DESC}}">
+<meta property="og:title" content="Food projects by Sankha Cooray">
+<meta property="og:description" content="{{OGDESC}}">
 <meta property="og:url" content="https://food.sankhacooray.com/">
 <meta property="og:image" content="https://food.sankhacooray.com/og.png?v=1">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="food.sankhacooray.com: food, drink and taste projects, with screenshots of MixLab, SafeBite, Trophe and Soundbites">
+<meta property="og:image:alt" content="{{OGALT}}">
 <meta property="og:locale" content="en_SG">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="food — Sankha Cooray · food, drink & taste">
-<meta name="twitter:description" content="{{DESC}}">
+<meta name="twitter:title" content="Food projects by Sankha Cooray">
+<meta name="twitter:description" content="{{OGDESC}}">
 <meta name="twitter:image" content="https://food.sankhacooray.com/og.png?v=1">
-<meta name="twitter:image:alt" content="food.sankhacooray.com: food, drink and taste projects, with screenshots of MixLab, SafeBite, Trophe and Soundbites">
+<meta name="twitter:image:alt" content="{{OGALT}}">
 
 <link rel="icon" type="image/svg+xml" href="/icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#2a1a10">
@@ -101,15 +102,15 @@ main{display:block}
 .group{box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding-block:clamp(18px,3.4vh,48px);scroll-margin-top:var(--bar-h,60px)}
 .group > .wrap{width:100%;box-sizing:border-box}
 .eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-h1{font-family:var(--serif);font-weight:400;font-size:clamp(64px,13vh,132px);line-height:.92;margin:.08em 0 .05em;letter-spacing:-.02em}
-h1 .dot{color:var(--accent)}
-.sub{font-family:var(--serif);font-size:clamp(26px,4.2vh,40px);line-height:1.15;margin:0;color:var(--dim)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,7.4vh,68px);line-height:1.02;margin:.1em 0 .05em;letter-spacing:-.015em;max-width:24ch}
+.eyebrow a{text-decoration:none;border-bottom:1px solid var(--accent-soft)}
+.eyebrow a:hover{border-bottom-color:var(--accent)}
 .lede{font-size:clamp(16px,2.25vh,19px);color:var(--dim);max-width:58ch;margin:clamp(12px,2.2vh,22px) 0 0}
+.places{font-size:clamp(15px,2.1vh,17px);color:var(--dim);max-width:60ch;margin:clamp(8px,1.4vh,14px) 0 0}
+.places a{color:var(--accent);text-decoration:none;font-weight:500}
+.places a:hover{text-decoration:underline}
 .role-line{font-size:14.5px;color:var(--muted);max-width:60ch;margin-top:10px}
 .role-line b{color:var(--text);font-weight:600}
-.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(14px,2.6vh,26px)}
-.stat{font-size:13.5px;padding:5px 12px;border-radius:999px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);color:var(--dim)}
-.stat b{color:var(--text);font-variant-numeric:tabular-nums}
 
 .hero > *{min-width:0}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
@@ -241,6 +242,7 @@ h1 .dot{color:var(--accent)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
+{{JSONLD}}
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
@@ -255,12 +257,11 @@ h1 .dot{color:var(--accent)}
 <main id="home">
   <section class="group" data-solo id="top"><div class="wrap hero">
     <div>
-      <div class="eyebrow">A research hub by Sankha Cooray</div>
-      <h1>food<span class="dot">.</span></h1>
-      <p class="sub">Food, drink &amp; taste</p>
-      <p class="lede">The kitchen as a lab: drinks and coffee built as measured systems, cooking as science you can simulate, food safety checked from a photo of the label, and eating turned into sound.</p>
-      <p class="role-line">Almost all of this is <b>mine</b>: MixLab, CoffeeLab, cook, Umami, SafeBite and Trophe. Soundbites is a <b>contribution</b> to Kiwrious at the Augmented Human Lab.</p>
-      <div class="stats">{{STATS}}</div>
+      <div class="eyebrow">A research hub by <a href="https://sankhacooray.com/" rel="me">Sankha Cooray</a></div>
+      <h1>Food, drink and taste projects by Sankha Cooray</h1>
+      <p class="lede">The kitchen as a lab: drinks and coffee built as measured systems, cooking as science you can simulate, food safety checked from a photo of the label, and eating turned into sound. Every card below opens the live site.</p>
+      <p class="places">In Singapore, <a href="https://rasa.sankhacooray.com/">Rasa</a> ties local dishes to the places known for them and <a href="https://durio.sankhacooray.com/">Durio</a> follows the durian season variety by variety, while <a href="https://coffeelab.sankhacooray.com/">Coffee Lab</a> explains how each coffee drink is built.</p>
+      <p class="role-line">Almost all of this is <b>mine</b>: MixLab, Coffee Lab, cook, Umami, SafeBite and Trophe. Soundbites is a <b>contribution</b> to Kiwrious at the Augmented Human Lab.</p>
     </div>
     <div>
       <div class="collage">
